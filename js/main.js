@@ -46,6 +46,8 @@ function priceLabel(price) {
 
 // Create a card for each item
 function cardHTML(item) {
+
+      const isSaved = item.saved === true;
   return `<div class="col-12 md:col-6 lg:col-4">
     <div class="card h-100">
      
@@ -53,8 +55,8 @@ function cardHTML(item) {
         
       <h3 class="card-title">${item.title}</h3>
         <p>${item.category} · ${priceLabel(item.price)}</p>
-        <button type="button" class="btn-solid theme-primary save-btn"
-          data-id="${item.id}" aria-pressed="false">Save</button>
+       <button type="button" class="btn-solid theme-primary save-btn ${isSaved ? "is-saved" : ""}"
+  data-id="${item.id}" aria-pressed="${isSaved}">${isSaved ? "Saved" : "Save"}</button>
       
          </div>
     </div>
@@ -79,7 +81,61 @@ tourList.addEventListener("click", event => {
   btn.textContent = isSaved ? "Saved" : "Save";
   btn.setAttribute("aria-pressed", isSaved);
 
-  
+    for (const item of items) {
+    if (`${item.id}` === btn.getAttribute("data-id")) {
+      item.saved = isSaved;
+    }
+  }
+
+
   saved = isSaved ? saved + 1 : saved - 1;
   savedCount.textContent = saved;
 });
+
+// PART D: Filter and search
+
+const searchBox = document.querySelector("#searchBox");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const count = document.querySelector("#count");
+
+let activeCategory = "All";
+let query = "";
+
+// Display matching items
+function update() {
+  const shown = items.filter(item =>
+    (activeCategory === "All" || item.category === activeCategory)
+    && item.title.toLowerCase().includes(query));
+
+  tourList.innerHTML = shown.map(cardHTML).join("");
+  count.textContent = `Showing ${shown.length} of ${items.length} items`;
+
+  if (shown.length === 0) {
+    tourList.innerHTML = "<p>No items match your search.</p>";
+  }
+}
+
+
+// Category buttons
+for (const btn of filterButtons) {
+  btn.addEventListener("click", () => {
+    activeCategory = btn.getAttribute("data-category");
+
+    for (const button of filterButtons) {
+      button.classList.remove("is-active");
+      button.setAttribute("aria-pressed", false);
+    }
+
+    btn.classList.add("is-active");
+    btn.setAttribute("aria-pressed", true);
+    update();
+  });
+}
+
+// Search by item title
+searchBox.addEventListener("input", event => {
+  query = event.target.value.toLowerCase();
+  update();
+});
+
+update();
