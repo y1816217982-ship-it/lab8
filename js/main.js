@@ -31,7 +31,7 @@ themeBtn.addEventListener("click", () => {
 
 
 
-// PART C
+// PART C: Menu cards
 
 // Return a label based on the price
 function priceLabel(price) {
@@ -64,3 +64,22 @@ function cardHTML(item) {
 
 const tourList = document.querySelector("#tourList");
 tourList.innerHTML = items.map(cardHTML).join("");
+
+
+const savedCount = document.querySelector("#savedCount");
+let saved = 0;
+
+// Save or unsave a menu item
+tourList.addEventListener("click", event => {
+  const btn = event.target.closest(".save-btn");
+  if (!btn) return;
+
+
+  const isSaved = btn.classList.toggle("is-saved");
+  btn.textContent = isSaved ? "Saved" : "Save";
+  btn.setAttribute("aria-pressed", isSaved);
+
+  
+  saved = isSaved ? saved + 1 : saved - 1;
+  savedCount.textContent = saved;
+});
