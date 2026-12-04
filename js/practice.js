@@ -1,4 +1,4 @@
-// PART A: warm-up page
+
 
 const results = document.querySelector("#results");
 
@@ -17,6 +17,7 @@ visits = visits + 1;
 show(`Hello, ${name} from ${city}. Visits: ${visits}`);
 
 
+
 // Task 2: Function and if
 function ticketLabel(age) {
   if (age < 12) {
@@ -28,9 +29,12 @@ function ticketLabel(age) {
   }
 }
 
+
 show(ticketLabel(8));
 show(ticketLabel(30));
 show(ticketLabel(70));
+
+
 
 // Task 3: Array of places
 const places = ["Toronto", "Mississauga", "Ottawa", "Vancouver", "Montreal"];
@@ -41,6 +45,9 @@ show(`Last place: ${places[places.length - 1]}`);
 for (const place of places) {
   show(place);
 }
+
+
+
 
 
 // Task 4: Array of objects
